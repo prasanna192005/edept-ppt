@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The 6 Pillars Overview</title>
+
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+
+<style>
+    html, body {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        font-family: 'Open Sans', sans-serif;
+    }
+    .font-montserrat {
+        font-family: 'Montserrat', sans-serif;
+    }
+
+    /* FULLSCREEN SLIDE */
+    .slide-container {
+        width: 100vw;
+        height: 100vh;
+        position: relative;
+        overflow: hidden;
+        background-color: #0f172a;
+        display: flex;
+        flex-direction: column;
+        color: #e2e8f0;
+    }
+
+    .bg-circle {
+        position: absolute;
+        border: 1px solid rgba(51, 65, 85, 0.5);
+        border-radius: 50%;
+    }
+
+    /* Pillar Grid Cards */
+    .pillar-card {
+        background-color: rgba(30, 41, 59, 0.6);
+        border: 1px solid rgba(51, 65, 85, 1);
+        border-radius: 16px;
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+        backdrop-filter: blur(5px);
+    }
+    .pillar-card:hover {
+        transform: translateY(-5px);
+        background-color: rgba(30, 41, 59, 0.9);
+        border-color: #3b82f6;
+        box-shadow: 0 10px 30px -10px rgba(59, 130, 246, 0.3);
+    }
+    .pillar-card::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0;
+        width: 4px; height: 100%;
+        background-color: transparent;
+        transition: background-color 0.3s ease;
+    }
+    .pillar-card:hover::before {
+        background-color: #3b82f6;
+    }
+
+    .card-number {
+        position: absolute;
+        top: 10px; right: 15px;
+        font-family: 'Montserrat', sans-serif;
+        font-size: 3.5rem;
+        font-weight: 800;
+        color: rgba(255, 255, 255, 0.03);
+        transition: color 0.3s ease;
+        pointer-events: none;
+    }
+    .pillar-card:hover .card-number {
+        color: rgba(59, 130, 246, 0.1);
+    }
+
+    .icon-box {
+        width: 60px; height: 60px;
+        border-radius: 12px;
+        background-color: rgba(15, 23, 42, 0.6);
+        border: 1px solid rgba(51, 65, 85, 1);
+        display: flex; justify-content: center; align-items: center;
+        margin-bottom: 16px;
+        transition: all 0.3s ease;
+    }
+    .pillar-card:hover .icon-box {
+        background-color: rgba(59, 130, 246, 0.1);
+        border-color: rgba(59, 130, 246, 0.5);
+    }
+    .pillar-card:hover .icon-box i {
+        color: #60a5fa;
+        transform: scale(1.1);
+    }
+
+    .accent-bar {
+        position: absolute;
+        bottom: 0; left: 0;
+        width: 100%; height: 6px;
+        background-color: #3b82f6;
+    }
+</style>
+</head>
+
+<body>
+<div class="slide-container">
+
+    <!-- Background -->
+    <div class="bg-circle" style="width: 900px; height: 900px; top: -450px; left: -100px;"></div>
+    <div class="bg-circle" style="width: 600px; height: 600px; bottom: -300px; right: -100px;"></div>
+
+    <!-- Header -->
+    <div class="pt-10 px-16 pb-6 flex justify-between items-end relative z-10">
+        <div>
+            <span class="bg-blue-600 bg-opacity-20 text-blue-400 text-xs font-bold px-3 py-1 rounded uppercase tracking-widest border border-blue-500 border-opacity-30">System Framework</span>
+            <h1 class="font-montserrat font-extrabold text-5xl text-white leading-tight mt-2">The 6 Pillars</h1>
+        </div>
+        <div class="text-slate-400 font-mono text-sm mb-2">04 / 10</div>
+    </div>
+
+    <!-- Pillars Grid -->
+    <div class="flex-1 px-16 pb-12 relative z-10">
+        <div class="grid grid-cols-3 gap-6 h-full">
+
+            <!-- Pillar 1 -->
+            <div class="pillar-card">
+                <span class="card-number">01</span>
+                <div>
+                    <div class="icon-box"><i class="fa-solid fa-stopwatch text-2xl text-slate-400"></i></div>
+                    <h3 class="font-montserrat font-bold text-xl text-white mb-2">Prepare & Practice</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Structured daily routines, challenge roadmaps, and effective timeboxing strategies.</p>
+                </div>
+                <div class="mt-4 pt-4 border-t border-slate-700 border-opacity-50">
+                    <p class="text-xs text-blue-400 font-mono uppercase tracking-wider">Process</p>
+                </div>
+            </div>
+
+            <!-- Pillar 2 -->
+            <div class="pillar-card">
+                <span class="card-number">02</span>
+                <div>
+                    <div class="icon-box"><i class="fa-solid fa-database text-2xl text-slate-400"></i></div>
+                    <h3 class="font-montserrat font-bold text-xl text-white mb-2">Sources to Practice</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Curated platforms for Data Science, Cloud, Cyber, and Competitive Programming.</p>
+                </div>
+                <div class="mt-4 pt-4 border-t border-slate-700 border-opacity-50">
+                    <p class="text-xs text-blue-400 font-mono uppercase tracking-wider">Resources</p>
+                </div>
+            </div>
+
+            <!-- Pillar 3 -->
+            <div class="pillar-card">
+                <span class="card-number">03</span>
+                <div>
+                    <div class="icon-box"><i class="fa-solid fa-chess-knight text-2xl text-slate-400"></i></div>
+                    <h3 class="font-montserrat font-bold text-xl text-white mb-2">Competition Thinking</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Mental models for handling ambiguity, pressure, and strategic decision-making.</p>
+                </div>
+                <div class="mt-4 pt-4 border-t border-slate-700 border-opacity-50">
+                    <p class="text-xs text-blue-400 font-mono uppercase tracking-wider">Mindset</p>
+                </div>
+            </div>
+
+            <!-- Pillar 4 -->
+            <div class="pillar-card">
+                <span class="card-number">04</span>
+                <div>
+                    <div class="icon-box"><i class="fa-solid fa-layer-group text-2xl text-slate-400"></i></div>
+                    <h3 class="font-montserrat font-bold text-xl text-white mb-2">Fundamentals to Know</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Core technical knowledge: DS/Algo, Linux, Networking, Cloud, and Security basics.</p>
+                </div>
+                <div class="mt-4 pt-4 border-t border-slate-700 border-opacity-50">
+                    <p class="text-xs text-blue-400 font-mono uppercase tracking-wider">Knowledge</p>
+                </div>
+            </div>
+
+            <!-- Pillar 5 -->
+            <div class="pillar-card">
+                <span class="card-number">05</span>
+                <div>
+                    <div class="icon-box"><i class="fa-solid fa-code text-2xl text-slate-400"></i></div>
+                    <h3 class="font-montserrat font-bold text-xl text-white mb-2">Programming Habits</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Daily coding, clean code practices, GitHub activity, and effective debugging.</p>
+                </div>
+                <div class="mt-4 pt-4 border-t border-slate-700 border-opacity-50">
+                    <p class="text-xs text-blue-400 font-mono uppercase tracking-wider">Discipline</p>
+                </div>
+            </div>
+
+            <!-- Pillar 6 -->
+            <div class="pillar-card">
+                <span class="card-number">06</span>
+                <div>
+                    <div class="icon-box"><i class="fa-solid fa-users-rays text-2xl text-slate-400"></i></div>
+                    <h3 class="font-montserrat font-bold text-xl text-white mb-2">Programming Club</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">System for long-term growth: peer learning, contests, and community building.</p>
+                </div>
+                <div class="mt-4 pt-4 border-t border-slate-700 border-opacity-50">
+                    <p class="text-xs text-blue-400 font-mono uppercase tracking-wider">Community</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="accent-bar"></div>
+</div>
+<script>
+document.addEventListener("keydown", e => {
+  if (e.key === "ArrowLeft") window.location = "aaho3.html";
+  if (e.key === "ArrowRight") window.location = "aaho5.html";
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pillar 4 & 5: Fundamentals + Habits</title>
+
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+
+<style>
+    /* FULL SCREEN */
+    html, body {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        font-family: 'Open Sans', sans-serif;
+        background-color: #0f172a;
+    }
+    .font-montserrat { font-family: 'Montserrat', sans-serif; }
+
+    .slide-container {
+        width: 100vw;
+        height: 100vh;
+        position: relative;
+        overflow: hidden;
+        background-color: #0f172a;
+        display: flex;
+        flex-direction: column;
+        color: #e2e8f0;
+    }
+
+    .bg-decoration {
+        position: absolute;
+        pointer-events: none;
+        z-index: 0;
+    }
+    .grid-lines {
+        background-image: linear-gradient(#1e293b 1px, transparent 1px), linear-gradient(90deg, #1e293b 1px, transparent 1px);
+        background-size: 50px 50px;
+        width: 100%;
+        height: 100%;
+        opacity: 0.15;
+    }
+    .circle-graphic {
+        position: absolute;
+        bottom: -100px;
+        right: -100px;
+        width: 400px;
+        height: 400px;
+        border: 1px solid rgba(16, 185, 129, 0.1);
+        border-radius: 50%;
+    }
+
+    .main-content {
+        flex: 1;
+        display: flex;
+        padding: 10px 64px 30px 64px;
+        gap: 40px;
+        align-items: stretch;
+        z-index: 10;
+    }
+
+    .item-card {
+        background-color: rgba(30, 41, 59, 0.4);
+        border: 1px solid rgba(51, 65, 85, 0.5);
+        border-radius: 6px;
+        padding: 10px 16px;
+        display: flex;
+        align-items: center;
+        transition: all 0.2s ease;
+    }
+    .item-card.fund-card { border-left: 3px solid #3b82f6; }
+    .item-card.habit-card { border-left: 3px solid #10b981; }
+    .item-card:hover {
+        background-color: rgba(30, 41, 59, 0.8);
+        transform: translateX(3px);
+    }
+
+    .icon-box {
+        width: 28px;
+        height: 28px;
+        border-radius: 6px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-right: 12px;
+        flex-shrink: 0;
+        font-size: 14px;
+    }
+    .icon-box.fund { background-color: rgba(59, 130, 246, 0.15); color: #60a5fa; }
+    .icon-box.habit { background-color: rgba(16, 185, 129, 0.15); color: #34d399; }
+
+    .output-container {
+        background-color: #1e293b;
+        border: 2px dashed #475569;
+        border-radius: 12px;
+        padding: 16px 20px;
+        margin-top: auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+    .output-tag {
+        background-color: #8b5cf6;
+        color: white;
+        padding: 2px 10px;
+        border-radius: 4px;
+        font-family: 'Montserrat', sans-serif;
+        font-weight: 700;
+        font-size: 0.65rem;
+        letter-spacing: 0.1em;
+        margin-bottom: 8px;
+        display: inline-block;
+    }
+    .output-item {
+        display: flex;
+        align-items: center;
+        font-size: 0.85rem;
+        color: #cbd5e1;
+        background: rgba(15, 23, 42, 0.3);
+        padding: 6px 12px;
+        border-radius: 6px;
+        border: 1px solid rgba(148, 163, 184, 0.1);
+    }
+
+    .accent-bar {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 6px;
+        background: linear-gradient(90deg, #3b82f6 50%, #10b981 50%);
+    }
+</style>
+</head>
+
+<body>
+<div class="slide-container">
+    <div class="bg-decoration grid-lines"></div>
+    <div class="bg-decoration circle-graphic"></div>
+
+    <!-- Header -->
+    <div class="pt-8 px-16 pb-2 flex justify-between items-end relative z-10">
+        <div>
+            <div class="flex items-center mb-2 gap-2">
+                <span class="bg-blue-600 bg-opacity-20 text-blue-400 text-xs font-bold px-3 py-1 rounded uppercase tracking-widest border border-blue-500 border-opacity-30">Pillar 04</span>
+                <span class="bg-emerald-600 bg-opacity-20 text-emerald-400 text-xs font-bold px-3 py-1 rounded uppercase tracking-widest border border-emerald-500 border-opacity-30">Pillar 05</span>
+            </div>
+            <h1 class="font-montserrat font-extrabold text-4xl text-white leading-tight">Fundamentals & Habits</h1>
+        </div>
+        <div class="text-slate-400 font-mono text-sm mb-2">08 / 10</div>
+    </div>
+
+    <!-- Main -->
+    <div class="main-content">
+
+        <!-- Fundamentals -->
+        <div class="w-1/2 flex flex-col">
+            <h2 class="font-montserrat font-bold text-lg text-blue-300 mb-4 flex items-center">
+                <i class="fa-solid fa-layer-group mr-3"></i>Core Fundamentals
+            </h2>
+
+            <div class="space-y-2 flex-1">
+                <div class="item-card fund-card"><div class="icon-box fund"><i class="fa-solid fa-code"></i></div><p class="font-semibold text-white text-sm">Programming Basics</p></div>
+                <div class="item-card fund-card"><div class="icon-box fund"><i class="fa-solid fa-sitemap"></i></div><p class="font-semibold text-white text-sm">DS / Algo (Data Structures)</p></div>
+                <div class="item-card fund-card"><div class="icon-box fund"><i class="fa-solid fa-brain"></i></div><p class="font-semibold text-white text-sm">ML Basics</p></div>
+                <div class="item-card fund-card"><div class="icon-box fund"><i class="fa-solid fa-terminal"></i></div><p class="font-semibold text-white text-sm">Linux Environment</p></div>
+                <div class="item-card fund-card"><div class="icon-box fund"><i class="fa-solid fa-network-wired"></i></div><p class="font-semibold text-white text-sm">Networking Concepts</p></div>
+                <div class="item-card fund-card"><div class="icon-box fund"><i class="fa-solid fa-cloud"></i></div><p class="font-semibold text-white text-sm">Cloud Computing</p></div>
+                <div class="item-card fund-card"><div class="icon-box fund"><i class="fa-solid fa-shield-halved"></i></div><p class="font-semibold text-white text-sm">Security Principles</p></div>
+            </div>
+        </div>
+
+        <!-- Habits -->
+        <div class="w-1/2 flex flex-col pl-4 border-l border-slate-800">
+            <h2 class="font-montserrat font-bold text-lg text-emerald-300 mb-4 flex items-center">
+                <i class="fa-solid fa-user-gear mr-3"></i>Strong Habits
+            </h2>
+
+            <div class="space-y-2 mb-4">
+                <div class="item-card habit-card"><div class="icon-box habit"><i class="fa-solid fa-calendar-check"></i></div><p class="font-semibold text-white text-sm">Daily Coding</p></div>
+                <div class="item-card habit-card"><div class="icon-box habit"><i class="fa-solid fa-wand-magic-sparkles"></i></div><p class="font-semibold text-white text-sm">Clean Code Practices</p></div>
+                <div class="item-card habit-card"><div class="icon-box habit"><i class="fa-brands fa-github"></i></div><p class="font-semibold text-white text-sm">GitHub Usage</p></div>
+                <div class="item-card habit-card"><div class="icon-box habit"><i class="fa-solid fa-rocket"></i></div><p class="font-semibold text-white text-sm">Weekly Mini-Projects</p></div>
+                <div class="item-card habit-card"><div class="icon-box habit"><i class="fa-solid fa-user-group"></i></div><p class="font-semibold text-white text-sm">Pair Programming</p></div>
+                <div class="item-card habit-card"><div class="icon-box habit"><i class="fa-solid fa-book-open"></i></div><p class="font-semibold text-white text-sm">Coding Journal</p></div>
+                <div class="item-card habit-card"><div class="icon-box habit"><i class="fa-solid fa-robot"></i></div><p class="font-semibold text-white text-sm">AI for Debugging</p></div>
+            </div>
+
+            <div class="output-container">
+                <div class="flex flex-col">
+                    <span class="output-tag">Outputs</span>
+                    <div class="text-xs text-slate-400">Tangible student deliverables</div>
+                </div>
+
+                <div class="flex gap-2">
+                    <div class="output-item"><i class="fa-solid fa-list-check text-purple-400 mr-2"></i>Checklist</div>
+                    <div class="output-item"><i class="fa-solid fa-chart-simple text-purple-400 mr-2"></i>Habit Tracker</div>
+                    <div class="output-item"><i class="fa-solid fa-map text-purple-400 mr-2"></i>GitHub Map</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="accent-bar"></div>
+</div>
+<script>
+document.addEventListener("keydown", e => {
+  if (e.key === "ArrowLeft") window.location = "aaho7.html";
+  if (e.key === "ArrowRight") window.location = "aaho9.html";
+});
+</script>
+
+</body>
+</html>

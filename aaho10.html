@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Success Metrics</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+
+<style>
+    /* FULLSCREEN MODE */
+    html, body {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        background-color: #0f172a;
+        font-family: 'Open Sans', sans-serif;
+    }
+
+    .font-montserrat { font-family: 'Montserrat', sans-serif; }
+
+    .slide-container {
+        width: 100vw;
+        height: 100vh;
+        position: relative;
+        overflow: hidden;
+        background-color: #0f172a;
+        display: flex;
+        flex-direction: column;
+        color: #e2e8f0;
+    }
+
+    /* Background Decorations */
+    .bg-decoration {
+        position: absolute;
+        z-index: 0;
+        pointer-events: none;
+    }
+    .bg-grid {
+        background-image: linear-gradient(#1e293b 1px, transparent 1px),
+                          linear-gradient(90deg, #1e293b 1px, transparent 1px);
+        background-size: 40px 40px;
+        width: 100%;
+        height: 100%;
+        opacity: 0.1;
+    }
+
+    /* Bento Layout */
+    .bento-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: 1.2fr 1fr;
+        gap: 24px;
+        height: 100%;
+    }
+
+    /* Metric Cards */
+    .metric-card {
+        background-color: rgba(30, 41, 59, 0.4);
+        border: 1px solid rgba(51, 65, 85, 0.5);
+        border-radius: 16px;
+        padding: 24px;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        transition: all 0.3s ease;
+        overflow: hidden;
+    }
+    .metric-card:hover {
+        background-color: rgba(30, 41, 59, 0.7);
+        transform: translateY(-4px);
+        border-color: rgba(96, 165, 250, 0.3);
+    }
+
+    .card-wide { grid-column: span 2; }
+
+    .stat-group {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: 100%;
+    }
+    .stat-item {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 0 12px;
+        border-right: 1px solid rgba(51, 65, 85, 0.5);
+    }
+    .stat-item:last-child { border-right: none; }
+
+    .stat-value {
+        font-family: 'Montserrat', sans-serif;
+        font-weight: 800;
+        font-size: 2.5rem;
+        color: white;
+        margin-bottom: 4px;
+    }
+
+    .stat-label {
+        color: #94a3b8;
+        font-size: .75rem;
+        font-weight: 600;
+        letter-spacing: .1em;
+        text-transform: uppercase;
+    }
+
+    .icon-circle {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-bottom: 16px;
+        font-size: 1.25rem;
+    }
+
+    /* GitHub Heatmap */
+    .github-grid {
+        display: grid;
+        grid-template-columns: repeat(10, 1fr);
+        gap: 4px;
+        margin-top: 12px;
+    }
+    .gh-cell { width: 100%; aspect-ratio: 1; border-radius: 2px; }
+    .gh-l1 { background: #0e4429; }
+    .gh-l2 { background: #006d32; }
+    .gh-l3 { background: #26a641; }
+    .gh-l4 { background: #39d353; }
+
+    /* Progress bar */
+    .progress-bg { width: 100%; height: 8px; background: #1e293b; border-radius: 4px; }
+    .progress-fill { height: 100%; border-radius: 4px; }
+
+    /* Footer */
+    .closing-banner {
+        background-color: #1e293b;
+        border-top: 1px solid #3b82f6;
+        padding: 24px;
+        text-align: center;
+        position: relative;
+    }
+    .closing-banner:before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-color: rgba(59, 130, 246, 0.05);
+        z-index: -1;
+    }
+</style>
+</head>
+<body>
+<div class="slide-container">
+<div class="bg-decoration bg-grid"></div>
+
+<!-- Header -->
+<div class="pt-8 px-16 pb-4 flex justify-between items-end relative z-10">
+    <div>
+        <span class="bg-emerald-600 bg-opacity-20 text-emerald-400 text-xs font-bold px-3 py-1 rounded uppercase tracking-widest border border-emerald-500 mb-2 inline-block">Outcomes & Impact</span>
+        <h1 class="font-montserrat font-extrabold text-4xl text-white leading-tight">Success Metrics</h1>
+    </div>
+    <div class="text-slate-400 font-mono text-sm mb-2">10 / 10</div>
+</div>
+
+<!-- Bento Cards -->
+<div class="flex-1 px-16 pb-6 relative z-10">
+<div class="bento-grid">
+
+    <!-- 1: Wide Card -->
+    <div class="metric-card card-wide border-t-4 border-t-blue-500">
+        <div class="flex items-center mb-6">
+            <i class="fa-solid fa-chart-column text-blue-400 mr-3 text-xl"></i>
+            <h3 class="text-lg font-bold text-white font-montserrat">Activity & Volume</h3>
+        </div>
+        <div class="stat-group">
+            <div class="stat-item">
+                <div class="icon-circle bg-blue-900 text-blue-300"><i class="fa-regular fa-clock"></i></div>
+                <p class="stat-value">High</p><p class="stat-label">Coding Hours</p>
+            </div>
+            <div class="stat-item">
+                <div class="icon-circle bg-blue-900 text-blue-300"><i class="fa-solid fa-list-check"></i></div>
+                <p class="stat-value">500+</p><p class="stat-label">Problems Solved</p>
+            </div>
+            <div class="stat-item">
+                <div class="icon-circle bg-blue-900 text-blue-300"><i class="fa-brands fa-github"></i></div>
+                <div class="w-full px-4">
+                    <div class="github-grid">
+                        <div class="gh-cell gh-l1"></div><div class="gh-cell gh-l2"></div><div class="gh-cell gh-l3"></div><div class="gh-cell gh-l1"></div><div class="gh-cell gh-l4"></div>
+                        <div class="gh-cell gh-l2"></div><div class="gh-cell gh-l4"></div><div class="gh-cell gh-l2"></div><div class="gh-cell gh-l3"></div><div class="gh-cell gh-l1"></div>
+                        <div class="gh-cell gh-l3"></div><div class="gh-cell gh-l1"></div><div class="gh-cell gh-l4"></div><div class="gh-cell gh-l2"></div><div class="gh-cell gh-l2"></div>
+                    </div>
+                </div>
+                <p class="stat-label mt-3">Consistent Commits</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="metric-card border-t-4 border-t-amber-500">
+        <div class="flex justify-between items-start mb-4">
+            <h3 class="text-lg font-bold text-white font-montserrat">Competitions</h3>
+            <i class="fa-solid fa-trophy text-amber-400 text-xl"></i>
+        </div>
+        <div class="flex flex-col items-center justify-center flex-1">
+            <div class="relative w-24 h-24 flex items-center justify-center mb-2">
+                <svg class="w-full h-full -rotate-90" viewBox="0 0 36 36">
+                    <path class="text-slate-700" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831"
+                        stroke="currentColor" stroke-width="3" fill="none"/>
+                    <path class="text-amber-500" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831"
+                        stroke="currentColor" stroke-width="3" stroke-dasharray="75, 100" fill="none"/>
+                </svg>
+                <div class="absolute inset-0 flex items-center justify-center">
+                    <span class="text-2xl font-bold text-white">High</span>
+                </div>
+            </div>
+            <p class="stat-label">Participation & Win Rate</p>
+        </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="metric-card border-t-4 border-t-emerald-500">
+        <div class="flex items-center mb-4">
+            <i class="fa-solid fa-brain text-emerald-400 mr-3"></i>
+            <h3 class="text-lg font-bold text-white font-montserrat">Concept Mastery</h3>
+        </div>
+        <div class="flex flex-col flex-1 justify-center space-y-4">
+            <div>
+                <div class="flex justify-between text-xs text-slate-400 mb-1">
+                    <span>DSA Fundamentals</span><span>90%</span>
+                </div>
+                <div class="progress-bg"><div class="progress-fill bg-emerald-500" style="width:90%"></div></div>
+            </div>
+            <div>
+                <div class="flex justify-between text-xs text-slate-400 mb-1">
+                    <span>System Design</span><span>75%</span>
+                </div>
+                <div class="progress-bg"><div class="progress-fill bg-emerald-500" style="width:75%"></div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="metric-card border-t-4 border-t-indigo-500">
+        <div class="flex items-center mb-4">
+            <i class="fa-solid fa-check-double text-indigo-400 mr-3"></i>
+            <h3 class="text-lg font-bold text-white font-montserrat">Quality</h3>
+        </div>
+        <div class="flex flex-col items-center text-center flex-1 justify-center">
+            <i class="fa-solid fa-code text-4xl text-indigo-500 opacity-80 mb-2"></i>
+            <p class="text-slate-300 text-sm mb-2">Clean, documented, and efficient code submissions.</p>
+            <p class="text-indigo-400 text-sm flex items-center gap-1">
+                ★ ★ ★ ★ ☆
+            </p>
+        </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="metric-card border-t-4 border-t-pink-500">
+        <div class="flex items-center mb-4">
+            <i class="fa-solid fa-users text-pink-400 mr-3"></i>
+            <h3 class="text-lg font-bold text-white font-montserrat">Engagement</h3>
+        </div>
+        <div class="flex flex-col items-center flex-1 justify-center">
+            <p class="stat-value text-3xl mb-2">Active</p>
+            <p class="text-slate-400 text-xs text-center leading-relaxed">
+                <span class="text-pink-300 font-semibold">Confidence</span> in presenting<br/> & peer mentorship
+            </p>
+        </div>
+    </div>
+
+</div>
+</div>
+
+<!-- Footer -->
+<div class="closing-banner">
+    <p class="font-montserrat font-bold text-3xl text-white tracking-wide">
+        <span class="text-blue-500 mr-2"><i class="fa-solid fa-rocket"></i></span>
+        This system builds <span class="text-transparent bg-clip-text" style="background-image:linear-gradient(to right,#60a5fa,#34d399);-webkit-background-clip:text;">competition-ready</span> students.
+    </p>
+</div>
+
+</div>
+<script>
+document.addEventListener("keydown", e => {
+  if (e.key === "ArrowLeft") window.location = "aaho9.html";
+  if (e.key === "ArrowRight") window.location = "aaho11.html";
+});
+</script>
+
+</body>
+</html>

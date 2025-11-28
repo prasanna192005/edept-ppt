@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Pillar 2: Sources to Practice</title>
+
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet">
+
+<style>
+    html, body {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        font-family: 'Open Sans', sans-serif;
+        background-color: #0f172a;
+    }
+    .font-montserrat { font-family: 'Montserrat', sans-serif; }
+
+    /* FULL SCREEN SLIDE */
+    .slide-container {
+        width: 100vw;
+        height: 100vh;
+        position: relative;
+        overflow: hidden;
+        background-color: #0f172a;
+        display: flex;
+        flex-direction: column;
+        color: #e2e8f0;
+    }
+
+    .hex-grid {
+        background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%231e293b' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        width: 100%;
+        height: 100%;
+        opacity: 0.2;
+        position: absolute;
+        pointer-events: none;
+    }
+
+    .track-card {
+        background-color: rgba(30, 41, 59, 0.4);
+        border: 1px solid rgba(51, 65, 85, 0.6);
+        border-radius: 16px;
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        transition: all 0.3s ease;
+        position: relative;
+    }
+    .track-card:hover {
+        transform: translateY(-8px);
+        background-color: rgba(30, 41, 59, 0.8);
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    }
+
+    .track-header {
+        padding-bottom: 16px;
+        margin-bottom: 16px;
+        border-bottom: 1px solid rgba(51, 65, 85, 0.5);
+        display: flex;
+        align-items: center;
+    }
+
+    .track-ds { border-top: 4px solid #f472b6; }
+    .track-cloud { border-top: 4px solid #38bdf8; }
+    .track-cs { border-top: 4px solid #a78bfa; }
+
+    .track-ds .icon-box { color: #f472b6; background: rgba(244, 114, 182, 0.1); }
+    .track-cloud .icon-box { color: #38bdf8; background: rgba(56, 189, 248, 0.1); }
+    .track-cs .icon-box { color: #a78bfa; background: rgba(167, 139, 250, 0.1); }
+
+    .icon-box {
+        width: 48px;
+        height: 48px;
+        border-radius: 10px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 1.5rem;
+        margin-right: 16px;
+    }
+
+    .platform-list { list-style: none; margin: 0; padding: 0; flex: 1; }
+    .platform-item {
+        display: flex;
+        align-items: center;
+        margin-bottom: 12px;
+        padding: 10px 12px;
+        background-color: rgba(15, 23, 42, 0.3);
+        border-radius: 8px;
+        border: 1px solid transparent;
+        transition: all 0.2s;
+    }
+    .platform-item:hover {
+        background-color: rgba(15, 23, 42, 0.6);
+        border-color: rgba(148, 163, 184, 0.2);
+    }
+    .check-icon { margin-right: 12px; font-size: 0.8rem; opacity: 0.7; }
+
+    .output-bar {
+        margin-top: 24px;
+        background: linear-gradient(90deg, rgba(30, 41, 59, 0.9) 0%, rgba(15, 23, 42, 0.9) 100%);
+        border: 1px solid #334155;
+        border-radius: 12px;
+        padding: 20px 32px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        position: relative;
+        overflow: hidden;
+    }
+    .output-bar::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        height: 100%;
+        width: 4px;
+        background-color: #3b82f6;
+    }
+
+    .accent-bar {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 6px;
+        background-color: #3b82f6;
+    }
+</style>
+</head>
+
+<body>
+<div class="slide-container">
+
+    <div class="hex-grid"></div>
+
+    <!-- Header -->
+    <div class="pt-8 px-16 pb-4 flex justify-between items-end relative z-10">
+        <div>
+            <span class="bg-blue-600 bg-opacity-20 text-blue-400 text-xs font-bold px-3 py-1 rounded uppercase tracking-widest border border-blue-500 border-opacity-30">Pillar 02</span>
+            <h1 class="font-montserrat font-extrabold text-4xl text-white leading-tight mt-2">Sources to Practice</h1>
+        </div>
+        <div class="text-slate-400 font-mono text-sm mb-2">06 / 10</div>
+    </div>
+
+    <!-- Main -->
+    <div class="flex-1 px-16 pb-8 flex flex-col justify-center relative z-10">
+
+        <div class="grid grid-cols-3 gap-8 flex-1">
+
+            <!-- Data Science -->
+            <div class="track-card track-ds">
+                <div class="track-header">
+                    <div class="icon-box"><i class="fa-solid fa-chart-pie"></i></div>
+                    <div>
+                        <h3 class="font-montserrat font-bold text-xl text-white">Data Science</h3>
+                        <p class="text-xs text-slate-400">Analytics & SQL</p>
+                    </div>
+                </div>
+                <ul class="platform-list">
+                    <li class="platform-item"><i class="fa-solid fa-angle-right check-icon text-pink-400"></i><span class="text-slate-200 font-semibold">Kaggle</span></li>
+                    <li class="platform-item"><i class="fa-solid fa-angle-right check-icon text-pink-400"></i><span class="text-slate-200 font-semibold">LeetCode SQL</span></li>
+                    <li class="platform-item"><i class="fa-solid fa-angle-right check-icon text-pink-400"></i><span class="text-slate-200 font-semibold">HackerRank</span></li>
+                    <li class="platform-item"><i class="fa-solid fa-angle-right check-icon text-pink-400"></i><span class="text-slate-200 font-semibold">Power BI / Tableau</span><span class="text-xs text-slate-500 ml-auto">Challenges</span></li>
+                </ul>
+            </div>
+
+            <!-- Cloud / Cyber -->
+            <div class="track-card track-cloud">
+                <div class="track-header">
+                    <div class="icon-box"><i class="fa-solid fa-cloud-bolt"></i></div>
+                    <div>
+                        <h3 class="font-montserrat font-bold text-xl text-white">Cloud / Cyber</h3>
+                        <p class="text-xs text-slate-400">Security & Infrastructure</p>
+                    </div>
+                </div>
+                <ul class="platform-list">
+                    <li class="platform-item"><i class="fa-solid fa-angle-right check-icon text-sky-400"></i><span class="text-slate-200 font-semibold">TryHackMe</span></li>
+                    <li class="platform-item"><i class="fa-solid fa-angle-right check-icon text-sky-400"></i><span class="text-slate-200 font-semibold">HackTheBox</span></li>
+                    <li class="platform-item"><i class="fa-solid fa-angle-right check-icon text-sky-400"></i><span class="text-slate-200 font-semibold">OverTheWire</span></li>
+                    <li class="platform-item"><i class="fa-solid fa-angle-right check-icon text-sky-400"></i><span class="text-slate-200 font-semibold">AWS Cloud Quest</span></li>
+                </ul>
+            </div>
+
+            <!-- Computer Science -->
+            <div class="track-card track-cs">
+                <div class="track-header">
+                    <div class="icon-box"><i class="fa-solid fa-code"></i></div>
+                    <div>
+                        <h3 class="font-montserrat font-bold text-xl text-white">Computer Science</h3>
+                        <p class="text-xs text-slate-400">DSA & Competitive</p>
+                    </div>
+                </div>
+                <ul class="platform-list">
+                    <li class="platform-item"><i class="fa-solid fa-angle-right check-icon text-violet-400"></i><span class="text-slate-200 font-semibold">LeetCode</span></li>
+                    <li class="platform-item"><i class="fa-solid fa-angle-right check-icon text-violet-400"></i><span class="text-slate-200 font-semibold">Codeforces</span></li>
+                    <li class="platform-item"><i class="fa-solid fa-angle-right check-icon text-violet-400"></i><span class="text-slate-200 font-semibold">CodeChef</span></li>
+                    <li class="platform-item"><i class="fa-solid fa-angle-right check-icon text-violet-400"></i><span class="text-slate-200 font-semibold">AtCoder</span></li>
+                    <li class="platform-item"><i class="fa-solid fa-angle-right check-icon text-violet-400"></i><span class="text-slate-200 font-semibold">GfG Practice</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="output-bar mt-8 mb-2">
+            <div class="flex items-center">
+                <div class="w-10 h-10 rounded-full bg-blue-900 flex items-center justify-center mr-4 border border-blue-700">
+                    <i class="fa-solid fa-file-export text-blue-300"></i>
+                </div>
+                <div>
+                    <p class="text-xs text-blue-400 font-bold tracking-wider uppercase mb-0.5">Deliverable Output</p>
+                    <p class="text-xl text-white font-bold font-montserrat">Master Platform List + Difficulty Roadmap</p>
+                </div>
+            </div>
+            <button class="px-6 py-2 bg-slate-700 hover:bg-slate-600 rounded-lg text-sm font-semibold text-white transition-colors border border-slate-600">
+                <i class="fa-solid fa-download mr-2"></i> Access Resource
+            </button>
+        </div>
+
+    </div>
+
+    <div class="accent-bar"></div>
+</div>
+<script>
+document.addEventListener("keydown", e => {
+  if (e.key === "ArrowLeft") window.location = "aaho5.html";
+  if (e.key === "ArrowRight") window.location = "aaho7.html";
+});
+</script>
+
+</body>
+</html>
